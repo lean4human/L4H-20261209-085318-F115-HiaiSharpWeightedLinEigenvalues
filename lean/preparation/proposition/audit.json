@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the index type is empty and both outer powers still provide Hermitian witnesses, so adding that dimension imposes no extra inequality.",
+      "clause": "positive-definite-complex-inputs",
+      "conclusion": "The inequality is required for every pair in the positive definite complex domain and every ordered eigenvalue index.",
+      "definitions": "Mathlib PosDef includes Hermitian symmetry and strict positivity of the quadratic form on each nonzero vector, matching Hiai's Mₙ⁺⁺.",
+      "dependencies": "Matrix.Order supplies the nonnegative matrix order and the connection to positivity. Fin n gives the finite row and column indices.",
+      "hypotheses": "Both matrices carry separate PosDef hypotheses, so neither commutativity nor a relationship between their spectra is required.",
+      "nonvacuity": "The identity is positive definite in each positive size. In size one, the scalar identity pair has one eigenvalue to compare.",
+      "quantifiers": "The outer natural n is arbitrary and each of A and B ranges independently over the same finite complex square matrix type.",
+      "scope_and_credit": "Hiai defines the domain in §2, pp. 3–4. For the Rényi mean, Theorem 2.6 extends a universal positive definite comparison to semidefinite inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weights 0 and 1 and the exponents 0 are excluded by strict inequalities. The weight 1/2 remains in the quantified domain.",
+      "clause": "weight-and-exponents",
+      "conclusion": "Every admissible parameter triple is subject to the spectral implication once the additional threshold hypothesis is satisfied.",
+      "definitions": "The scalar α weights B and 1 − α weights A in both mean formulas. The parameters p and q govern the Rényi and arithmetic means, respectively.",
+      "dependencies": "The scalar conditions are ordinary strict inequalities on ℝ. Matrix real powers use the continuous functional calculus.",
+      "hypotheses": "The two strict weight inequalities make both weights positive. Positivity of p and q makes the powers 1/p and 1/q well defined.",
+      "nonvacuity": "For α = 1/2 and p = 1, the choice q = 1/4 is positive and satisfies the threshold with equality.",
+      "quantifiers": "The weight α and both exponents p and q range over the reals, universally and before the input matrices are chosen.",
+      "scope_and_credit": "These are the parameter hypotheses of Hiai's Proposition 4.9 and Theorem 4.10 on pp. 22–23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated matrix eigenvalues are handled by the spectral functional calculus. The definition still applies at q equal to the sharp threshold.",
+      "clause": "renyi-sandwich-mean",
+      "conclusion": "The outer spectral power produces the Rényi mean whose ordered real eigenvalues form the left side of the target inequality.",
+      "definitions": "The CFC powers give the same A power on both sides of B raised to αp. The power 1/p is applied to the full product.",
+      "dependencies": "CFC.rpow uses scalar real powers on the nonnegative spectrum. Its nonnegativity supplies the Hermitian witness for the output.",
+      "hypotheses": "Positive definite A and B make the power of A invertible and the power of B positive definite, so the sandwich is positive definite by congruence.",
+      "nonvacuity": "At A = B = I, every inner power and the resulting Rényi mean equal the identity in any positive dimension.",
+      "quantifiers": "The definition is used at each admissible p and α and for all positive definite input pairs at the quantified size.",
+      "scope_and_credit": "The formula is Hiai's §2.1(vi), p. 5. The same ordered product appears in TrureTuring's hiaiRMean at lines 608–611.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = 1 the expression reduces to the weighted arithmetic mean. Every allowed endpoint q stays strictly positive.",
+      "clause": "arithmetic-power-mean",
+      "conclusion": "The spectral power of the weighted sum produces the arithmetic comparison mean on the right side at every index.",
+      "definitions": "Lean scalar multiplication applies 1 − α to A^q and α to B^q, and the exponent 1/q is applied after addition.",
+      "dependencies": "The imported continuous functional calculus implements the inner and outer real powers. The MatrixOrder scope provides matrix positivity.",
+      "hypotheses": "Each q-power is positive definite and each coefficient is strictly positive. The weighted sum is therefore positive definite.",
+      "nonvacuity": "With A = B = I, the sum of the two weights is one, and the arithmetic power mean again has every eigenvalue equal to one.",
+      "quantifiers": "For each q and α in range and each pair at a given size, the target uses the same arithmetic power mean at every index.",
+      "scope_and_credit": "The formula agrees with Hiai's §2.1(i), p. 4, with q in place of p, and with the pinned hiaiArithmeticMean at lines 603–605.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = α(1 − α)p the hypothesis is reflexive. Values between that threshold and p/2 are included.",
+      "clause": "sharp-threshold-sufficiency",
+      "conclusion": "The frozen proposition asserts sufficiency of the threshold for every ordered eigenvalue comparison. The reverse implication is supplied by Hiai's Theorem 4.10.",
+      "definitions": "The arithmetic exponent q is bounded below by the product α(1 − α)p, with the same p as in the Rényi mean.",
+      "dependencies": "Hiai's Proposition 4.9 gives the prior sufficient range. Theorem 4.10 gives the lower bound from size two. The fixed upstream theorem supplies sufficiency.",
+      "hypotheses": "The non-strict inequality includes equality at the threshold, and the strict hypotheses on the factors force the threshold itself to be positive.",
+      "nonvacuity": "At α = 1/2 and p = 1 the endpoint q = 1/4 lies below p/2, so the target covers parameters outside Proposition 4.9.",
+      "quantifiers": "For all allowed weights and exponents, the threshold is imposed before all dimensions, pairs and ranks are tested in the universal assertion.",
+      "scope_and_credit": "This is the eigenvalue part of Hiai's Problem 4.15, p. 26, read with Theorem 4.10 and §5(1). TrureTuring formalized the affirmative answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal eigenvalues may occupy multiple ranks, and the non-strict comparison accepts equality. In size one the same comparison is scalar.",
+      "clause": "ordered-eigenvalues-and-direction",
+      "conclusion": "The jth largest eigenvalue of the Rényi mean is at most the jth largest eigenvalue of the arithmetic power mean, for each j.",
+      "definitions": "The antitone eigenvalues₀ enumeration lists eigenvalues with multiplicity. Its zero-based index j corresponds to Hiai's rank j + 1.",
+      "dependencies": "Mathlib Matrix.IsHermitian.eigenvalues₀ and eigenvalues₀_antitone implement the ordered list, and each outer CFC power gives a Hermitian output.",
+      "hypotheses": "The two outer powers provide Hermitian witnesses. Proof irrelevance makes the corresponding eigenvalue expressions independent of the proofs chosen.",
+      "nonvacuity": "At n = 1 there is a unique index and the admissible identity inputs give equality. In size two the target checks both ranks.",
+      "quantifiers": "Each pair supplies Hermitian witnesses for its two means, after which all ranks j from zero to n − 1 are compared.",
+      "scope_and_credit": "Hiai §2.2(d), p. 7, defines entrywise eigenvalue order. The frozen target formalizes that clause of Problem 4.15. Weak majorization and trace have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f4d42b6db9a31a616006bdb78a0d1d0ecad9fa0b8b943f38f199de40a20971cd",
+  "repository": "lean4human/L4H-20261209-085318-F115-HiaiSharpWeightedLinEigenvalues",
+  "reviewer_operation": "site-review-rDTcob3ZHJnwy6TkWM13swPsoNLA49HMaWYUtii9Nfg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Hiai's §2.1(i) and (vi) give exactly the two formulas in the frozen manuscript and Lean definitions. Section 2.2(d) compares descending eigenvalues with multiplicity, which agrees with eigenvalues₀ under a one-index shift. The parameter and positivity hypotheses match the universal positive definite comparison in §§2 and 4.3. The extra Lean case n = 0 gives Hermitian witnesses via the outer real powers and an empty set of ranks. Theorem 4.10 proves necessity already in dimension two, while the frozen statement asks about sufficiency, including equality, at the same bound. This addresses the eigenvalue gap in Problem 4.15 and the sharpness restatement in §5(1). Theorem 2.6 extends the result to semidefinite inputs. The weak-majorization and trace questions have their own conclusions. The pinned TrureTuring declaration proves precisely the affirmative frozen direction by using the same matrix formulas and descending indices.",
+  "source_digest": "1a04fac6f7e83afa7588021e87febfd52985e2f98aa2d18267112e9af0324752",
+  "target_id": "proposition"
+}
