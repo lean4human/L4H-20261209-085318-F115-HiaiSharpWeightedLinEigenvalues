@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, both $A$ and $B$ are positive definite Hermitian $n\\times n$ matrices over $\\mathbb C$.",
+      "id": "positive-definite-complex-inputs",
+      "lean_fragment": "∀ (A B : Matrix (Fin n) (Fin n) ℂ), A.PosDef → B.PosDef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $0<\\alpha<1$ and $p,q>0$.",
+      "id": "weight-and-exponents",
+      "lean_fragment": "∀ (n : ℕ) (α p q : ℝ), 0 < α → α < 1 → 0 < p → 0 < q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_{\\alpha,p}(A,B)=\\bigl(A^{(1-\\alpha)p/2}B^{\\alpha p}A^{(1-\\alpha)p/2}\\bigr)^{1/p}",
+      "id": "renyi-sandwich-mean",
+      "lean_fragment": "CFC.rpow (CFC.rpow A ((1 - α) * p / 2) * CFC.rpow B (α * p) *\n    CFC.rpow A ((1 - α) * p / 2)) (1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal A_{\\alpha,q}(A,B)=\\bigl((1-\\alpha)A^q+\\alpha B^q\\bigr)^{1/q}",
+      "id": "arithmetic-power-mean",
+      "lean_fragment": "CFC.rpow ((1 - α) • CFC.rpow A q + α • CFC.rpow B q) (1 / q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $q\\ge\\alpha(1-\\alpha)p$, does the following inequality hold in every finite dimension for every positive definite pair $A,B$ and every $j=1,\\ldots,n$?",
+      "id": "sharp-threshold-sufficiency",
+      "lean_fragment": "α * (1 - α) * p ≤ q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lambda_j\\bigl(R_{\\alpha,p}(A,B)\\bigr)\n\\le \\lambda_j\\bigl(\\mathcal A_{\\alpha,q}(A,B)\\bigr)",
+      "id": "ordered-eigenvalues-and-direction",
+      "lean_fragment": "∃ (hR : (hiaiLinRenyiMean α p A B).IsHermitian)\n        (hAr : (hiaiLinArithmeticMean α q A B).IsHermitian),\n        ∀ j : Fin (Fintype.card (Fin n)), hR.eigenvalues₀ j ≤ hAr.eigenvalues₀ j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80ee409f5b21410309de62753e130e0883d51592",
+  "reading": {
+    "en": {
+      "contribution": "Together with Theorem 4.10, sharp sufficiency determines the exact exponent range for the universal positive definite eigenvalue comparison. Theorem 2.6 supplies the semidefinite extension at the paper level.",
+      "credit": "Fumio Hiai posed the comparison in arXiv:2508.20309v2, §4.3, Problem 4.15, p. 26. Proposition 4.9 proves the p/2 sufficiency bound, and Theorem 4.10 proves the necessary bound in size two. TrureTuring's pinned Settlement.result proves the sharper sufficiency asserted by the frozen target.",
+      "motivation": "Hiai asked for the precise exponent range in which the weighted arithmetic power mean bounds every eigenvalue of the weighted Rényi mean. The paper leaves a gap between the sufficient exponent p/2 and the necessary exponent α(1 − α)p.",
+      "statement": "For the weighted Rényi mean and the weighted arithmetic power mean defined by\n\n$$\nR_{\\alpha,p}(A,B)=\\bigl(A^{(1-\\alpha)p/2}B^{\\alpha p}A^{(1-\\alpha)p/2}\\bigr)^{1/p},\n\\qquad\n\\mathcal A_{\\alpha,q}(A,B)=\\bigl((1-\\alpha)A^q+\\alpha B^q\\bigr)^{1/q}.\n$$\n\nIf $q\\ge\\alpha(1-\\alpha)p$, does the following inequality hold in every finite dimension for every positive definite pair $A,B$ and every $j=1,\\ldots,n$?\n\n$$\n\\lambda_j\\bigl(R_{\\alpha,p}(A,B)\\bigr)\n\\le \\lambda_j\\bigl(\\mathcal A_{\\alpha,q}(A,B)\\bigr)\n$$",
+      "title": "Hiai Problem 4.15 on the sharp weighted Lin eigenvalue bound for positive definite matrices"
+    },
+    "zh": {
+      "contribution": "冻结命题的充分性与定理 4.10 合起来确定正定输入的逐特征值比较范围。原论文定理 2.6 给出半正定输入的延拓。",
+      "credit": "Fumio Hiai 在 arXiv:2508.20309v2 第 4.3 节第 26 页问题 4.15 提问。命题 4.9 证明 p/2 的充分界，定理 4.10 用二维矩阵证明必要界。TrureTuring 的固定声明 Settlement.result 证明冻结目标中的充分性。",
+      "motivation": "Hiai 询问加权算术幂均值逐项控制加权 Rényi 均值特征值时，指数取值的精确范围。论文的充分指数 p/2 与必要指数 α(1−α)p 之间仍有空隙。",
+      "statement": "将加权 Rényi 均值和加权算术幂均值分别定义为\n\n$$\nR_{\\alpha,p}(A,B)=\\bigl(A^{(1-\\alpha)p/2}B^{\\alpha p}A^{(1-\\alpha)p/2}\\bigr)^{1/p},\n\\qquad\n\\mathcal A_{\\alpha,q}(A,B)=\\bigl((1-\\alpha)A^q+\\alpha B^q\\bigr)^{1/q}.\n$$\n\n若 $q\\ge\\alpha(1-\\alpha)p$，是否在每个有限维数对任意正定矩阵对 $A,B$ 和每个 $j=1,\\ldots,n$ 都有下述不等式？\n\n$$\n\\lambda_j\\bigl(R_{\\alpha,p}(A,B)\\bigr)\n\\le \\lambda_j\\bigl(\\mathcal A_{\\alpha,q}(A,B)\\bigr)\n$$",
+      "title": "正定矩阵的最优加权 Lin 特征值界（Hiai 问题 4.15）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085318-F115-HiaiSharpWeightedLinEigenvalues",
+  "review_scope": {
+    "boundary_cases": "Equality at the sharp threshold is included. Repeated eigenvalues are counted with multiplicity. The additional Lean size n = 0 has no ranks and automatically Hermitian outer powers.",
+    "correspondence": {
+      "conclusion": "Each descending eigenvalue of the Rényi mean is at most the corresponding descending eigenvalue of the arithmetic power mean.",
+      "correspondence": "Lean uses the exact spectral power formulas, supplies Hermitian witnesses for the outputs, and uses zero-based ranks in place of the paper's one-based ranks.",
+      "definitions": "Sections 2.1(i), 2.1(vi), and 2.2(d) give the arithmetic power mean, Rényi sandwich mean and descending eigenvalue comparison, respectively.",
+      "hypotheses": "The target quantifies all finite complex positive definite pairs with 0 < α < 1, p,q > 0 and α(1 − α)p ≤ q.",
+      "reviewer": "site-review-rDTcob3ZHJnwy6TkWM13swPsoNLA49HMaWYUtii9Nfg",
+      "scope": "The target is the positive definite eigenvalue sufficiency clause of Problem 4.15. Hiai's Theorem 4.10 provides necessity and Theorem 2.6 provides the extension to positive semidefinite inputs.",
+      "source_statement": "Fumio Hiai, arXiv:2508.20309v2, §4.3 Problem 4.15, p. 26, and §5(1), p. 44. The comparison threshold is from Theorem 4.10, p. 23."
+    },
+    "dependencies": "The frozen definitions use Mathlib matrix positivity, Hermitian eigenvalues and continuous functional calculus. The solution shim applies the fixed TrureTuring theorem for the same means and ranks.",
+    "domains": "Parameters and eigenvalues lie in ℝ. Matrices are square over ℂ with rows and columns indexed by Fin n, where each paper dimension n is positive.",
+    "nonvacuity": "At α = 1/2, p = 1, q = 1/4 and size one, A = B = I gives a positive definite input with one eigenvalue comparison.",
+    "preparer": "site-publication-80ee409f5b21410309de62753e130e0883d51592",
+    "reviewer": "site-review-rDTcob3ZHJnwy6TkWM13swPsoNLA49HMaWYUtii9Nfg",
+    "source_sha256": "1a04fac6f7e83afa7588021e87febfd52985e2f98aa2d18267112e9af0324752",
+    "target_digest": "a571a59dea86abb94805c4099ca245c979c9f01566c6a0e32ce597c8bcdea8bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fumio Hiai"
+    ],
+    "locator": "§4.3, Problem 4.15, p. 26, the eigenvalue-order sufficiency gap at the threshold in Theorem 4.10, p. 23. See also §5(1), p. 44.",
+    "path": "README.md",
+    "prior_credit": "Hiai proves sufficiency for q ≥ p/2 in Proposition 4.9 and proves necessity of q ≥ α(1−α)p in Theorem 4.10. The cited TrureTuring result proves the sufficiency asserted here for all positive definite complex inputs at and above the necessary threshold. Hiai’s Theorem 2.6 gives the extension to positive semidefinite inputs at the paper level.",
+    "revision": "80ee409f5b21410309de62753e130e0883d51592",
+    "sha256": "1a04fac6f7e83afa7588021e87febfd52985e2f98aa2d18267112e9af0324752"
+  },
+  "source_digest": "1a04fac6f7e83afa7588021e87febfd52985e2f98aa2d18267112e9af0324752",
+  "sources": {
+    "README.md": {
+      "sha256": "1a04fac6f7e83afa7588021e87febfd52985e2f98aa2d18267112e9af0324752"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic\n\nopen scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator\n\n/-- The weighted arithmetic power mean of Hiai, §2.1(i). -/\nnoncomputable def hiaiLinArithmeticMean {n : ℕ} (α q : ℝ)\n    (A B : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  CFC.rpow ((1 - α) • CFC.rpow A q + α • CFC.rpow B q) (1 / q)\n\n/-- The weighted Rényi mean of Hiai, §2.1(vi). -/\nnoncomputable def hiaiLinRenyiMean {n : ℕ} (α p : ℝ)\n    (A B : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  CFC.rpow (CFC.rpow A ((1 - α) * p / 2) * CFC.rpow B (α * p) *\n    CFC.rpow A ((1 - α) * p / 2)) (1 / p)\n\n/-- Hiai, arXiv:2508.20309v2, Problem 4.15, spectral sufficiency at the\nnecessary exponent bound on positive definite inputs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (α p q : ℝ), 0 < α → α < 1 → 0 < p → 0 < q →\n    α * (1 - α) * p ≤ q →\n    ∀ (A B : Matrix (Fin n) (Fin n) ℂ), A.PosDef → B.PosDef →\n      ∃ (hR : (hiaiLinRenyiMean α p A B).IsHermitian)\n        (hAr : (hiaiLinArithmeticMean α q A B).IsHermitian),\n        ∀ j : Fin (Fintype.card (Fin n)), hR.eigenvalues₀ j ≤ hAr.eigenvalues₀ j\n",
+    "state": "preparing",
+    "target_digest": "a571a59dea86abb94805c4099ca245c979c9f01566c6a0e32ce597c8bcdea8bf"
+  },
+  "target_id": "proposition"
+}

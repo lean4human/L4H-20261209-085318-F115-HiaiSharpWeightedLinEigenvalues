@@ -24,6 +24,30 @@
           "value": "结合 Hiai 从二维矩阵得出的必要条件，本题确定加权算术幂均值的每个特征值普遍不小于加权 Rényi 均值相应特征值时所需的最小指数。"
         }
       },
+      "review": {
+        "boundary_cases": "Equality at the sharp threshold is included. Repeated eigenvalues are counted with multiplicity. The additional Lean size n = 0 has no ranks and automatically Hermitian outer powers.",
+        "correspondence": {
+          "conclusion": "Each descending eigenvalue of the Rényi mean is at most the corresponding descending eigenvalue of the arithmetic power mean.",
+          "correspondence": "Lean uses the exact spectral power formulas, supplies Hermitian witnesses for the outputs, and uses zero-based ranks in place of the paper's one-based ranks.",
+          "definitions": "Sections 2.1(i), 2.1(vi), and 2.2(d) give the arithmetic power mean, Rényi sandwich mean and descending eigenvalue comparison, respectively.",
+          "hypotheses": "The target quantifies all finite complex positive definite pairs with 0 < α < 1, p,q > 0 and α(1 − α)p ≤ q.",
+          "reviewer": "site-review-rDTcob3ZHJnwy6TkWM13swPsoNLA49HMaWYUtii9Nfg",
+          "scope": "The target is the positive definite eigenvalue sufficiency clause of Problem 4.15. Hiai's Theorem 4.10 provides necessity and Theorem 2.6 provides the extension to positive semidefinite inputs.",
+          "source_statement": "Fumio Hiai, arXiv:2508.20309v2, §4.3 Problem 4.15, p. 26, and §5(1), p. 44. The comparison threshold is from Theorem 4.10, p. 23."
+        },
+        "dependencies": "The frozen definitions use Mathlib matrix positivity, Hermitian eigenvalues and continuous functional calculus. The solution shim applies the fixed TrureTuring theorem for the same means and ranks.",
+        "domains": "Parameters and eigenvalues lie in ℝ. Matrices are square over ℂ with rows and columns indexed by Fin n, where each paper dimension n is positive.",
+        "evidence": {
+          "audit_sha256": "6864914576c67beedf25e8044773be546024dab318e02372f7dde08377e16b14",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f4d42b6db9a31a616006bdb78a0d1d0ecad9fa0b8b943f38f199de40a20971cd"
+        },
+        "nonvacuity": "At α = 1/2, p = 1, q = 1/4 and size one, A = B = I gives a positive definite input with one eigenvalue comparison.",
+        "preparer": "site-publication-80ee409f5b21410309de62753e130e0883d51592",
+        "reviewer": "site-review-rDTcob3ZHJnwy6TkWM13swPsoNLA49HMaWYUtii9Nfg",
+        "source_sha256": "1a04fac6f7e83afa7588021e87febfd52985e2f98aa2d18267112e9af0324752",
+        "target_digest": "a571a59dea86abb94805c4099ca245c979c9f01566c6a0e32ce597c8bcdea8bf"
+      },
       "source": {
         "authors": [
           "Fumio Hiai"
@@ -34,7 +58,7 @@
         "revision": "80ee409f5b21410309de62753e130e0883d51592",
         "sha256": "1a04fac6f7e83afa7588021e87febfd52985e2f98aa2d18267112e9af0324752"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a571a59dea86abb94805c4099ca245c979c9f01566c6a0e32ce597c8bcdea8bf"
     }
   }
